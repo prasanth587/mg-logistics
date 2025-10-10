@@ -1,0 +1,92 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // System health check - allow minimal read access for connection testing
+    match /healthCheck/{document} {
+      allow read: if true; // Allow anonymous health checks
+      allow write: if request.auth != null;
+    }
+    
+    // Allow all authenticated users to read and write during development
+    // TODO: Restrict these rules for production
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // User profile management
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null; // Allow reading other users for admin functions
+    }
+    
+    // Trips collection - all authenticated users can access
+    match /trips/{tripId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Vendors collection - all authenticated users can access
+    match /vendors/{vendorId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Customers collection - all authenticated users can access
+    match /customers/{customerId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Load/Unload Points collection
+    match /loadPoints/{pointId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /loadUnloadPoints/{pointId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Branches collection
+    match /branches/{branchId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Employees collection
+    match /employees/{employeeId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // System settings
+    match /systemSettings/{settingId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Analytics data
+    match /analytics/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Revenue data
+    match /revenue/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Trip closures collection
+    match /tripClosures/{closureId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Documents collection
+    match /documents/{documentId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Job roles collection
+    match /jobRoles/{roleId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

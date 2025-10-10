@@ -1,0 +1,2 @@
+The /utils/supabase/ directory has been removed as MG Logistics uses Firebase Authentication only.
+All Supabase-related functionality has been removed from the application.

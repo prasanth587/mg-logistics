@@ -1,0 +1,20 @@
+Files to remove:
+- /utils/supabase/auth.ts
+- /utils/supabase/info.tsx
+- /utils/supabase_removed.txt
+- /utils/firebase/auth.ts
+- /utils/firebase/config.ts
+- /utils/firebase/database.ts
+- /utils/firebase/database_removed.txt
+- /supabase-files-deleted.md
+- /supabase-removal-complete.md
+- /supabase_removed.txt
+- /temp_cleanup.txt
+- /cleanup-summary.md
+- /cleanup_complete.md
+- /CLEANUP_COMPLETE.md
+- /MG_LOGISTICS_READY.md
+- /FIREBASE_SETUP_GUIDE.md
+- /Attributions.md
+- /firebase-database-setup.md
+- /firebase-setup.md

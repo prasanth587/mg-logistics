@@ -1,0 +1,1 @@
+Removing Settings.tsx file as requested by user

@@ -1,0 +1,2 @@
+This database.ts file has been removed as MG Logistics uses Firebase Authentication only.
+No database functionality is required for the current application.

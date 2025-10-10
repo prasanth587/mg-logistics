@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // System health check files - allow minimal read access
+    match /healthCheck/{document} {
+      allow read: if true; // Allow anonymous health checks
+      allow write: if request.auth != null;
+    }
+    
+    // Allow all authenticated users to read and write during development
+    // TODO: Restrict these rules for production
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // User-specific folders
+    match /users/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null; // Allow reading for admin functions
+    }
+    
+    // Trip documents
+    match /trips/{tripId}/{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Vendor documents
+    match /vendors/{vendorId}/{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Customer documents
+    match /customers/{customerId}/{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // System documents
+    match /system/{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

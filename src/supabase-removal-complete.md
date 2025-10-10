@@ -1,0 +1,1 @@
+# DELETED - Supabase removal complete
